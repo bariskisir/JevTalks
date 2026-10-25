@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://jev-talks.vercel.app">https://jev-talks.vercel.app</a>
+  <a href="https://jevtalks.bariskisir.com">https://jevtalks.bariskisir.com</a>
 </p>
 
 <p align="center">
