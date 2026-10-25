@@ -13,6 +13,7 @@ import { clearPersonalKey, readPersonalKey, savePersonalKey } from './lib/keySto
 import { recheckReply } from './lib/recheckReply'
 import { recheckWordReply } from './lib/recheckWordReply'
 import { GENERATION_MODES } from './lib/generationModes'
+import { trackAppStartup } from './lib/telemetry'
 import { Maximize2, Minimize2 } from 'lucide-react'
 import type { ChatMessage, ChatStoreState, ChatTurn } from './types'
 import styles from './App.module.scss'
@@ -51,6 +52,10 @@ function createMessage(role: ChatMessage['role'], content: string): ChatMessage 
 
 export default function App() {
   const appRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    void trackAppStartup()
+  }, [])
   const [serverKeyAvailable, setServerKeyAvailable] = useState<boolean | null>(null)
   const [configurationError, setConfigurationError] = useState('')
   const [configurationAttempt, setConfigurationAttempt] = useState(0)
